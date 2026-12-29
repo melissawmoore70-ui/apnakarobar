@@ -3,3 +3,10 @@ uploads/
 .DS_Store
 *.log
 .env
+
+# sandbox-only (never commit)
+.ssh/
+.cache/
+.local/
+.npm/
+apnakarobar.zip
