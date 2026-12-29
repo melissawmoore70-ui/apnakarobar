@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ur" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function() {
+        // 1. Destroy all legacy IndexedDB databases on the user device
+        if (window.indexedDB) {
+          try {
+            indexedDB.deleteDatabase('apna_karobar_idb_store');
+            if (indexedDB.databases) {
+              indexedDB.databases().then(function(dbs) {
+                dbs.forEach(function(db) {
+                  if (db.name && (db.name.includes('apna_karobar') || db.name.includes('idb'))) {
+                    try { indexedDB.deleteDatabase(db.name); } catch(e){}
+                  }
+                });
+              }).catch(function(){});
+            }
+          } catch(e) {}
+        }
+        // 2. Wipe legacy localStorage dummy/stale caches from previous versions
+        try {
+          var CACHE_VER = 'v25_pure_mysql_sync';
+          if (localStorage.getItem('apna_karobar_cache_version') !== CACHE_VER) {
+            localStorage.removeItem('apna_karobar_db');
+            localStorage.removeItem('apna_karobar_db_v1');
+            localStorage.removeItem('apna_karobar_db_backup');
+            localStorage.setItem('apna_karobar_cache_version', CACHE_VER);
+          }
+        } catch(e) {}
+      })();
+    </script>
+    <!-- Admin & Staff Portal: Fully Scalable on Desktop, Tablet & Mobile with 2-Finger Zoom Enabled -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=5.0, user-scalable=yes" />
+    <title>Apna Karobar - ایڈمن و سٹاف پورٹل (64444)</title>
+    <meta name="description" content="اپنا کاروبار - ایڈمن، ڈلیوری بوائے اور ملازمین مینجمنٹ پورٹل (Management & Operations Portal)" />
+    <meta property="og:title" content="Apna Karobar - ایڈمن پورٹل" />
+    <meta property="og:description" content="ایڈمن، آرڈر مانیٹرنگ، سٹاک مینجمنٹ اور ڈلیوری بوائے پورٹل" />
+    <meta property="og:type" content="website" />
+    
+    <!-- PWA Settings & Manifest for Admin -->
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ایڈمن پورٹل" />
+    <meta name="application-name" content="ایڈمن پورٹل" />
+    <meta name="msapplication-TileColor" content="#0f172a" />
+    
+    <!-- PWA Icons & Favicon -->
+    <link rel="icon" type="image/svg+xml" href="../icons/icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
+    
+    <!-- Google Fonts & Jameel Noori Nastaleeq Fonts for Urdu & English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gulzar&family=Noto+Nastaliq+Urdu:wght@400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/jameel-noori-nastaleeq" rel="stylesheet">
+    
+    <style>
+      :root, html, body {
+        color-scheme: light !important;
+        color: #0f172a !important;
+      }
+      #admin-app-root {
+        color: #0f172a !important;
+      }
+      input, select, textarea, optgroup, option {
+        color: #0f172a !important;
+        color-scheme: light !important;
+        -webkit-text-fill-color: #0f172a !important;
+      }
+      select {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+        -webkit-text-fill-color: #0f172a !important;
+      }
+      select option, select optgroup {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+        -webkit-text-fill-color: #0f172a !important;
+      }
+      input[type="date"] {
+        color: #0f172a !important;
+        -webkit-text-fill-color: #0f172a !important;
+        color-scheme: light !important;
+      }
+      input[type="date"]::-webkit-datetime-edit,
+      input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+      input[type="date"]::-webkit-datetime-edit-text,
+      input[type="date"]::-webkit-datetime-edit-month-field,
+      input[type="date"]::-webkit-datetime-edit-day-field,
+      input[type="date"]::-webkit-datetime-edit-year-field {
+        color: #0f172a !important;
+        -webkit-text-fill-color: #0f172a !important;
+      }
+      input[type="date"]::-webkit-calendar-picker-indicator {
+        opacity: 0.85;
+        cursor: pointer;
+        filter: invert(0.2);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root, html, body {
+          color-scheme: light !important;
+          color: #0f172a !important;
+        }
+        input, select, textarea, optgroup, option {
+          color: #0f172a !important;
+          color-scheme: light !important;
+          -webkit-text-fill-color: #0f172a !important;
+        }
+        select, select option, select optgroup {
+          background-color: #ffffff !important;
+          color: #0f172a !important;
+          -webkit-text-fill-color: #0f172a !important;
+        }
+      }
+      @media print {
+        @page {
+          size: auto;
+          margin: 0mm !important;
+        }
+        html, body {
+          background: #ffffff !important;
+          color: #000000 !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+        body * {
+          visibility: hidden !important;
+        }
+        #print-area, #print-area * {
+          visibility: visible !important;
+        }
+        #print-area {
+          position: fixed !important;
+          left: 0 !important;
+          top: 0 !important;
+          width: 100% !important;
+          max-width: 80mm !important;
+          margin: 0 auto !important;
+          padding: 4mm !important;
+          background: #ffffff !important;
+          color: #000000 !important;
+          border: none !important;
+          box-shadow: none !important;
+          page-break-after: avoid !important;
+          page-break-inside: avoid !important;
+          display: block !important;
+          font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', Arial, sans-serif !important;
+        }
+        #print-area .no-print,
+        button,
+        input,
+        nav,
+        header,
+        footer,
+        .fixed,
+        .modal,
+        .backdrop-blur-md,
+        #admin-pwa-install-banner {
+          display: none !important;
+        }
+        * {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        background-color: #0f172a;
+        font-family: 'Plus Jakarta Sans', 'Noto Nastaliq Urdu', 'Noto Sans Arabic', system-ui, sans-serif;
+        color: #f8fafc;
+        -webkit-font-smoothing: antialiased;
+      }
+      .font-urdu {
+        font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Gulzar', 'Noto Sans Arabic', serif;
+      }
+      .font-sans {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      }
+      #admin-pwa-install-banner {
+        display: none;
+        position: fixed;
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 99999;
+        background: rgba(15, 23, 42, 0.96);
+        border: 1px solid rgba(234, 179, 8, 0.4);
+        border-radius: 18px;
+        padding: 10px 18px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        align-items: center;
+        gap: 14px;
+        max-width: 92vw;
+        width: 440px;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+        direction: rtl;
+      }
+      #admin-pwa-install-btn {
+        background: #eab308;
+        color: #0f172a;
+        font-weight: 800;
+        font-size: 13px;
+        padding: 6px 14px;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.15s, background 0.15s;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      #admin-pwa-install-btn:hover {
+        background: #facc15;
+        transform: scale(1.03);
+      }
+      #admin-pwa-install-btn:active {
+        transform: scale(0.97);
+      }
+      #admin-pwa-close {
+        background: transparent;
+        border: none;
+        color: #94a3b8;
+        font-size: 18px;
+        cursor: pointer;
+        padding: 4px 6px;
+        line-height: 1;
+        border-radius: 8px;
+      }
+      #admin-pwa-close:hover {
+        color: #f8fafc;
+        background: rgba(255,255,255,0.08);
+      }
+    </style>
+    
+    <script>
+      // Ensure trailing slash so relative assets always resolve accurately
+      if (window.location.pathname.endsWith('/64444')) {
+        window.location.replace(window.location.pathname + '/' + window.location.search + window.location.hash);
+      }
+      // Mark as admin portal context
+      window.__IS_ADMIN_PORTAL__ = true;
+      try {
+        sessionStorage.setItem('apna_karobar_admin_session_intent', 'true');
+      } catch (e) {}
+    </script>
+      <link rel="stylesheet" crossorigin href="../assets/index-CNBxRLqk.css">
+  </head>
+  <body class="bg-slate-900 text-white select-none">
+    <div id="root"></div>
+
+    <!-- Admin PWA Install Banner -->
+    <div id="admin-pwa-install-banner">
+      <div style="flex: 1; display: flex; flex-direction: column; text-align: right;">
+        <span style="font-size: 13px; font-weight: 800; color: #f8fafc; line-height: 1.4;">ایڈمن ایپ انسٹال کریں</span>
+        <span style="font-size: 11px; color: #94a3b8; line-height: 1.3;">ہوم اسکرین پر شامل کریں اور فل اسکرین استعمال کریں</span>
+      </div>
+      <button id="admin-pwa-install-btn" type="button">انسٹال</button>
+      <button id="admin-pwa-close" type="button" title="بند کریں">&times;</button>
+    </div>
+
+    <script>
+      (function() {
+        let adminDeferredPrompt = null;
+        const banner = document.getElementById('admin-pwa-install-banner');
+        const installBtn = document.getElementById('admin-pwa-install-btn');
+        const closeBtn = document.getElementById('admin-pwa-close');
+
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        if (isStandalone) return;
+
+        window.addEventListener('beforeinstallprompt', function(e) {
+          e.preventDefault();
+          adminDeferredPrompt = e;
+          if (banner && !sessionStorage.getItem('admin_pwa_dismissed')) {
+            banner.style.display = 'flex';
+          }
+        });
+
+        if (installBtn) {
+          installBtn.addEventListener('click', async function() {
+            if (adminDeferredPrompt) {
+              adminDeferredPrompt.prompt();
+              const choiceResult = await adminDeferredPrompt.userChoice;
+              console.log('Admin PWA install response:', choiceResult.outcome);
+              adminDeferredPrompt = null;
+              if (banner) banner.style.display = 'none';
+            }
+          });
+        }
+
+        if (closeBtn) {
+          closeBtn.addEventListener('click', function() {
+            if (banner) banner.style.display = 'none';
+            sessionStorage.setItem('admin_pwa_dismissed', '1');
+          });
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="../assets/index-Bp3Mv04m.js"></script>
+  </body>
+</html>

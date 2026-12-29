@@ -1,0 +1,47 @@
+{
+  "id": "apna-karobar-admin-pwa",
+  "name": "Apna Karobar - ایڈمن و ملازمین پورٹل",
+  "short_name": "ایڈمن پورٹل",
+  "description": "اپنا کاروبار - ایڈمن، ڈلیوری بوائے اور ملازمین مینجمنٹ پورٹل",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "lang": "ur",
+  "dir": "rtl",
+  "categories": ["business", "productivity", "management"],
+  "icons": [
+    {
+      "src": "../icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icons/icon-maskable-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "../icons/icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "../icons/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

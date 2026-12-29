@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ur" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function() {
+        // 1. Destroy all legacy IndexedDB databases on the user device
+        if (window.indexedDB) {
+          try {
+            indexedDB.deleteDatabase('apna_karobar_idb_store');
+            if (indexedDB.databases) {
+              indexedDB.databases().then(function(dbs) {
+                dbs.forEach(function(db) {
+                  if (db.name && (db.name.includes('apna_karobar') || db.name.includes('idb'))) {
+                    try { indexedDB.deleteDatabase(db.name); } catch(e){}
+                  }
+                });
+              }).catch(function(){});
+            }
+          } catch(e) {}
+        }
+        // 2. Wipe legacy localStorage dummy/stale caches from previous versions
+        try {
+          var CACHE_VER = 'v25_pure_mysql_sync';
+          if (localStorage.getItem('apna_karobar_cache_version') !== CACHE_VER) {
+            localStorage.removeItem('apna_karobar_db');
+            localStorage.removeItem('apna_karobar_db_v1');
+            localStorage.removeItem('apna_karobar_db_backup');
+            localStorage.setItem('apna_karobar_cache_version', CACHE_VER);
+          }
+        } catch(e) {}
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Apna Karobar - اپنا کاروبار | ہول سیل ڈسٹری بیوشن و آرڈر پورٹل</title>
+    <meta name="description" content="ہول سیل مارکیٹ، آرڈر بکنگ، سٹاک مینجمنٹ اور ڈلیوری پورٹل (Wholesale B2B Distribution & Store App)" />
+    <meta property="og:title" content="Apna Karobar - اپنا کاروبار" />
+    <meta property="og:description" content="ہول سیل مارکیٹ، آرڈر بکنگ، سٹاک مینجمنٹ اور ڈلیوری پورٹل (Wholesale B2B Distribution & Store App)" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    
+    <!-- PWA Settings & Manifest -->
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#15803d" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="اپنا کاروبار" />
+    <meta name="application-name" content="اپنا کاروبار" />
+    <meta name="msapplication-TileColor" content="#15803d" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    
+    <!-- Google Fonts & Jameel Noori Nastaleeq Fonts for Urdu & English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gulzar&family=Noto+Nastaliq+Urdu:wght@400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/jameel-noori-nastaleeq" rel="stylesheet">
+  <style>
+      :root, html, body {
+        color-scheme: light !important;
+        color: #0f172a !important;
+      }
+      #admin-app-root {
+        color: #0f172a !important;
+      }
+      input, select, textarea, optgroup, option {
+        color: #0f172a !important;
+        color-scheme: light !important;
+        -webkit-text-fill-color: #0f172a !important;
+      }
+      select {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+        -webkit-text-fill-color: #0f172a !important;
+      }
+      select option, select optgroup {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+        -webkit-text-fill-color: #0f172a !important;
+      }
+      input[type="date"] {
+        color: #0f172a !important;
+        -webkit-text-fill-color: #0f172a !important;
+        color-scheme: light !important;
+      }
+      input[type="date"]::-webkit-datetime-edit,
+      input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+      input[type="date"]::-webkit-datetime-edit-text,
+      input[type="date"]::-webkit-datetime-edit-month-field,
+      input[type="date"]::-webkit-datetime-edit-day-field,
+      input[type="date"]::-webkit-datetime-edit-year-field {
+        color: #0f172a !important;
+        -webkit-text-fill-color: #0f172a !important;
+      }
+      input[type="date"]::-webkit-calendar-picker-indicator {
+        filter: none !important;
+        opacity: 0.85 !important;
+        cursor: pointer;
+      }
+      input::placeholder, textarea::placeholder {
+        color: #64748b !important;
+        -webkit-text-fill-color: #64748b !important;
+        opacity: 1 !important;
+      }
+      input[type="file"]::file-selector-button {
+        background-color: #f1f5f9 !important;
+        color: #0f172a !important;
+        -webkit-text-fill-color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .bg-white, .bg-slate-50, .bg-slate-100, .bg-gray-50, .bg-zinc-50, .bg-emerald-50, .bg-green-50, .bg-amber-50, .bg-rose-50, .bg-blue-50 {
+        color: #0f172a;
+      }
+      .bg-slate-900, .bg-slate-800, .bg-green-950, .bg-green-900, .bg-green-800, .bg-emerald-950, .bg-emerald-900, .bg-emerald-800 {
+        color: #ffffff;
+      }
+      /* Login portal inputs & Dark containers: Text MUST be clean white */
+      input.text-white,
+      .text-white input,
+      .bg-emerald-950 input,
+      .bg-emerald-950\/70 input,
+      .bg-emerald-900 input,
+      .bg-green-950 input,
+      .bg-green-900 input,
+      .login-white-input,
+      .login-input,
+      input[type="text"].text-white,
+      input[type="password"].text-white {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+      }
+      input.text-white::placeholder,
+      .text-white input::placeholder,
+      .bg-emerald-950 input::placeholder,
+      .bg-emerald-950\/70 input::placeholder,
+      .login-white-input::placeholder,
+      .login-input::placeholder {
+        color: rgba(255, 255, 255, 0.5) !important;
+        -webkit-text-fill-color: rgba(255, 255, 255, 0.5) !important;
+      }
+</style>
+  <script type="module" crossorigin src="./assets/index-Bp3Mv04m.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CNBxRLqk.css">
+</head>
+  <body class="bg-slate-50 text-slate-900 selection:bg-green-100 selection:text-green-900 antialiased overflow-x-hidden text-left" dir="ltr">
+    <div id="root"></div>
+    <script>
+      window.__getCartQty = function(pid) {
+        try {
+          var c = JSON.parse(localStorage.getItem('apna_karobar_cart') || '[]');
+          var f = c.find(function(x) { return x.productId === pid; });
+          return f ? f.quantity : 1;
+        } catch(e) { return 1; }
+      };
+
+      // Legacy Service Worker & Cache Purge to ensure pure direct MySQL loading
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function(regs) {
+          for (var i = 0; i < regs.length; i++) {
+            regs[i].unregister().catch(function(){});
+          }
+        }).catch(function(){});
+      }
+      if ('caches' in window) {
+        caches.keys().then(function(names) {
+          names.forEach(function(name) { caches.delete(name).catch(function(){}); });
+        }).catch(function(){});
+      }
+    </script>
+  </body>
+</html>
+

@@ -1,0 +1,69 @@
+{
+  "name": "Apna Karobar - اپنا کاروبار",
+  "short_name": "اپنا کاروبار",
+  "description": "ہول سیل مارکیٹ، آرڈر بکنگ، سٹاک مینجمنٹ اور ڈلیوری پورٹل (Wholesale B2B Distribution & Store App)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#15803d",
+  "theme_color": "#15803d",
+  "lang": "ur",
+  "dir": "rtl",
+  "categories": ["shopping", "business", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "آرڈرز (My Orders)",
+      "short_name": "آرڈرز",
+      "description": "اپنے آرڈرز اور ہسٹری چیک کریں",
+      "url": "./index.html#orders",
+      "icons": [{ "src": "./icons/icon-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "مصنوعات (Products)",
+      "short_name": "پروڈکٹس",
+      "description": "تمام ہول سیل مصنوعات دیکھیں",
+      "url": "./index.html#products",
+      "icons": [{ "src": "./icons/icon-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "کارٹ (Cart)",
+      "short_name": "کارٹ",
+      "description": "خریداری کی ٹوکری دیکھیں",
+      "url": "./index.html#cart",
+      "icons": [{ "src": "./icons/icon-192x192.png", "sizes": "192x192" }]
+    }
+  ]
+}

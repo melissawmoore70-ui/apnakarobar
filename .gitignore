@@ -1,0 +1,5 @@
+# keep repo clean; uploaded raw sources are working copies only
+uploads/
+.DS_Store
+*.log
+.env
