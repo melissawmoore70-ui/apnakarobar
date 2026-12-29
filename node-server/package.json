@@ -1,0 +1,13 @@
+{
+  "name": "apna-karobar-node-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node.js web server for Apna Karobar: same website files, compressed and cached, /api forwarded to the PHP backend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
